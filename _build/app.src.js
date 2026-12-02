@@ -287,7 +287,7 @@
     var k = st.kind, h;
     if (!k) {
       h = prog(1, 4) + '<div class="q">Что вас интересует?</div><div class="h">Пара коротких шагов. В конце сообщение будет готово: отправьте его в WhatsApp, Telegram или Instagram.</div>' +
-        opt(1, 'Наращивание ресниц', 'Krucza 16/22 · 90 минут', 'от 200 zł', 'lashes') + opt(2, 'Обучение', 'BASIC, VIP, повышение, консультация', '', 'obuchenie') +
+        opt(1, 'Наращивание ресниц', '90&nbsp;минут<br>al.&nbsp;Prymasa Tysiąclecia&nbsp;46', 'от 200 zł', 'lashes') + opt(2, 'Обучение', 'BASIC, VIP, повышение, консультация', '', 'obuchenie') +
         opt(3, 'Онлайн-продукты', 'Пособие и теория BASIC', 'от 200 zł', 'materialy') + opt(4, 'Задать вопрос', 'Отвечу лично', '', 'vopros');
       app.innerHTML = h;
       $$('.opt', app).forEach(function (b) { b.addEventListener('click', function () { st = { kind: b.dataset.v, step: b.dataset.v === 'vopros' ? 9 : 1, d: {}, hist: [0] }; render(); scrollTop(); }); });

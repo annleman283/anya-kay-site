@@ -7,13 +7,13 @@ import json, os, re, sys, html
 B = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SITE = 'https://anyakay.pl'
-V = '54'
+V = '55'
 TG_I, WA_I, IG_I = json.load(open(os.path.join(B, 'svgs.json')))
 TG = 'https://t.me/AnyaKayClientBot'
 IGM = 'https://ig.me/m/anya.key_'
 WA = 'https://wa.me/48788214369'
 IG = 'https://www.instagram.com/anya.key_/'
-MAP = 'https://www.google.com/maps/search/?api=1&query=Krucza+16%2F22+Warszawa'
+MAP = 'https://www.google.com/maps/search/?api=1&query=al.+Prymasa+Tysi%C4%85clecia+46+Warszawa'
 
 # ---------- даты курсов (запасной вариант, если таблица недоступна) ----------
 SHEET_CSV = ''
@@ -65,7 +65,7 @@ FAQ_LASH = [
     ('Сколько держатся ресницы?', 'Носка 3–5 недель. Техника рассчитана на комфортное и аккуратное отрастание.'),
     ('Делаете коррекцию?', 'Да. Коррекция стоит на 20 zł меньше основной цены. Прийти на неё нужно не позже чем через 2–3 недели после наращивания. Коррекцию делаю только после своей работы: если ресницы наращивал другой мастер, делаю снятие и новое наращивание.'),
     ('Как выбрать эффект?', 'Эффект подбирается индивидуально: по форме глаз, состоянию ваших ресниц и тому, какой образ вам ближе. Можно прийти без идеи, подберём вместе.'),
-    ('Где проходит процедура?', 'В центре Варшавы, Krucza 16/22. Запись через сайт, Telegram, WhatsApp или Instagram.'),
+    ('Где проходит процедура?', 'В Варшаве, al. Prymasa Tysiąclecia 46. Запись через сайт, Telegram, WhatsApp или Instagram.'),
 ]
 FAQ_EDU = [
     ('Что будет после курса?', 'Я всегда на связи. Не знаете, что нарастить конкретной клиентке, или что-то не получается в работе? Пишете мне, и я объясню, как сделать правильно. Вы не остаётесь одна: я рядом и поддержу даже в трудную минуту.'),
@@ -120,7 +120,7 @@ CHAT = [
     ('materialy', FAQ_MAT[3][0], ['кому подойд'], FAQ_MAT[3][1], 'theory'),
     ('materialy', 'Сколько стоят онлайн-продукты?', ['стоят', 'стоит пособие', 'цена пособия'], 'Базовое пособие 200 zł, теория BASIC в приложении 500 zł.', 'manual'),
     ('kontakt', 'Как записаться?', ['записат', 'запись', 'записаться'], 'Нажмите «Записаться»: пара коротких шагов, и сообщение будет готово. В WhatsApp оно откроется само, в Telegram запись идёт через мой бот, а для Instagram текст скопируется. Можно и сразу написать мне.', 'any'),
-    ('kontakt', 'Где вы находитесь?', ['адрес', 'где', 'находит', 'krucza', 'крушa', 'метро'], 'В центре Варшавы, Krucza 16/22.', 'any'),
+    ('kontakt', 'Где вы находитесь?', ['адрес', 'где', 'находит', 'krucza', 'крушa', 'prymasa', 'примаса', 'тысячелетия', 'метро'], 'В Варшаве, al. Prymasa Tysiąclecia 46.', 'any'),
     ('kontakt', 'Как с вами связаться?', ['связат', 'телефон', 'whatsapp', 'ватсап', 'инстаграм', 'instagram'], 'WhatsApp +48 788 214 369, Telegram-бот, Instagram @anya.key_. Отвечаю лично.', ''),
 ]
 
@@ -137,10 +137,10 @@ def faq_ld(items):
 def course_ld(name, desc, price, path, mode='onsite'):
     return {"@type": "Course", "name": name, "description": desc, "inLanguage": "ru", "provider": {"@id": SITE + "/#business"}, "url": SITE + path,
             "offers": {"@type": "Offer", "price": price, "priceCurrency": "PLN", "category": "Paid", "url": SITE + path},
-            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": mode, "location": "Warszawa, Krucza 16/22"}}
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": mode, "location": "Warszawa, al. Prymasa Tysiąclecia 46"}}
 
 
-ADDRESS = {"@type": "PostalAddress", "streetAddress": "Krucza 16/22", "addressLocality": "Warszawa", "addressCountry": "PL"}
+ADDRESS = {"@type": "PostalAddress", "streetAddress": "al. Prymasa Tysiąclecia 46", "addressLocality": "Warszawa", "addressCountry": "PL"}
 BUSINESS = {"@type": "BeautySalon", "@id": SITE + "/#business", "name": "Anya Kay", "url": SITE + "/", "image": SITE + "/img/hero.jpg",
             "logo": SITE + "/img/avatar.jpg", "telephone": "+48788214369", "address": ADDRESS, "priceRange": "200–4500 zł",
             "description": "Наращивание ресниц и обучение lash-мастеров в Варшаве.", "sameAs": [IG, TG], "areaServed": "Warszawa",
@@ -258,7 +258,7 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
 <div class="mnu" id="mnu" role="dialog" aria-label="Меню">
   <div class="top"><a href="/" class="mono">AK</a><button class="x" data-menu-x aria-label="Закрыть меню">×</button></div>
   <nav>{menuh}</nav>
-  <div class="foot"><a href="/zapis/" class="btn glass full">Записаться ↗</a><p>Krucza 16/22 · Варшава</p></div>
+  <div class="foot"><a href="/zapis/" class="btn glass full">Записаться ↗</a><p>al. Prymasa Tysiąclecia 46 · Варшава</p></div>
 </div>
 <main>
 '''
@@ -268,7 +268,7 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
   <div class="cols">
     <div><h4>Наращивание</h4><a href="/naraschivanie/">Наращивание ресниц</a><a href="/naraschivanie/#prajs">Прайс</a><a href="/zapis/?w=lashes">Запись</a></div>
     <div><h4>Обучение</h4><a href="/basic-lash-course/">Курс BASIC</a><a href="/vip-lash-course/">Курс VIP «мастер под ключ»</a><a href="/povyshenie-kvalifikacii/">Повышение квалификации</a><a href="/konsultaciya/">Онлайн-консультация</a><a href="/materialy/">Пособие и онлайн-теория</a></div>
-    <div><h4>Где я работаю</h4><p><a href="{MAP}" target="_blank" rel="noopener">Krucza 16/22, Варшава ↗</a></p></div>
+    <div><h4>Где я работаю</h4><p><a href="{MAP}" target="_blank" rel="noopener">al. Prymasa Tysiąclecia 46, Варшава ↗</a></p></div>
     <div><h4>Связаться</h4><a href="{WA}" target="_blank" rel="noopener">+48 788 214 369</a>
       <div class="soc"><a href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_I}</a><a href="{TG}" target="_blank" rel="noopener" aria-label="Telegram">{TG_I}</a><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{IG_I}</a></div></div>
   </div>
@@ -347,7 +347,7 @@ home = f'''
 {band('anya-kay-vzglyad.jpg', '50% 15%', 'Запись', 'Максимум <em>для каждой.</em>', 'Не знаете, с чего начать? Напишите, подскажу лично.', '', '')}
 '''
 page('/', 'Anya Kay — Обучение и наращивание ресниц, Варшава',
-     'Anya Kay: наращивание ресниц в Варшаве от 200 zł (Krucza 16/22) и обучение наращиванию с нуля и для мастеров. Курсы BASIC и VIP, повышение квалификации, пособие и онлайн-теория.',
+     'Anya Kay: наращивание ресниц в Варшаве от 200 zł (al. Prymasa Tysiąclecia 46) и обучение наращиванию с нуля и для мастеров. Курсы BASIC и VIP, повышение квалификации, пособие и онлайн-теория.',
      home, [faq_ld(FAQ_HOME)], home=True)
 
 # ================= НАРАЩИВАНИЕ =================
@@ -380,7 +380,7 @@ lash = f'''
 {band('lash-2.jpg', '50% 40%', 'Запись', 'Запись <em>на наращивание</em>', 'Выберите объём и удобное время. Подтвержу запись в WhatsApp или Telegram.', '/zapis/?w=lashes', 'Выбрать время')}
 '''
 page('/naraschivanie/', 'Наращивание ресниц в Варшаве · от 200 zł · Anya Kay',
-     'Наращивание ресниц 1D–5D в центре Варшавы (Krucza 16/22): от 200 zł, 90 минут, носка 3–5 недель. Эффект подбирается индивидуально. Портфолио, отзывы, онлайн-запись.',
+     'Наращивание ресниц 1D–5D в Варшаве (al. Prymasa Tysiąclecia 46): от 200 zł, 90 минут, носка 3–5 недель. Эффект подбирается индивидуально. Портфолио, отзывы, онлайн-запись.',
      lash, [faq_ld(FAQ_LASH), {"@type": "Service", "name": "Наращивание ресниц", "provider": {"@id": SITE + "/#business"}, "areaServed": "Warszawa",
             "offers": [{"@type": "Offer", "name": "Наращивание 1D–4D", "price": "200", "priceCurrency": "PLN"}, {"@type": "Offer", "name": "Наращивание 5D", "price": "230", "priceCurrency": "PLN"}]}],
      nav_on='/naraschivanie/')
@@ -423,7 +423,7 @@ edu = f'''
 {get(IC_EYE, 'Много практики', 'на живых моделях под моим контролем')}{get(IC_USER, 'До 2 человек', 'внимание каждой ученице')}{get(IC_CHAT, 'Поддержка', 'после курса: работы и вопросы')}</div>
   <div class="vids">{vid('praktika-ruka', 'Ставлю руку на практике', 'wide')}{vid('kurs', 'Как проходит курс')}{vid('praktika-1', 'Практика на курсе')}</div>
 </div></section>
-<section class="sec soft" style="padding-top:10px"><div class="wrap"><div class="eyebrow l">Выпускницы</div><h2 class="h2">Мои <em>ученицы</em></h2><p class="lead">С сертификатом и кубком в руках, в моей студии на Krucza.</p></div>
+<section class="sec soft" style="padding-top:10px"><div class="wrap"><div class="eyebrow l">Выпускницы</div><h2 class="h2">Мои <em>ученицы</em></h2><p class="lead">С сертификатом и кубком в руках, в моей студии.</p></div>
 {slider('cert')}</section>
 <section class="sec soft" style="padding-top:10px"><div class="wrap"><div class="eyebrow l">Ученицы</div><h2 class="h2">Работы <em>моих учениц</em></h2></div>
 {slider('uch')}
@@ -645,7 +645,7 @@ zap = f'''
     <h1 class="h2" style="font-size:clamp(40px,6vw,76px)">Запись <em>за минуту</em></h1>
     <p class="lead">Выберите услугу или курс и пару деталей. В конце сообщение будет готово: отправьте его в WhatsApp, Telegram или Instagram. Отвечаю лично.</p>
     <div class="how"><div><b>1</b>Выберите услугу или курс</div><div><b>2</b>Дату и детали</div><div><b>3</b>Отправьте сообщение</div></div>
-    <div class="direct"><b>Хотите написать сразу?</b><span>Krucza 16/22, Варшава</span><div class="soc"><a href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_I}</a><a href="{TG}" target="_blank" rel="noopener" aria-label="Telegram">{TG_I}</a><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{IG_I}</a></div></div>
+    <div class="direct"><b>Хотите написать сразу?</b><span>al. Prymasa Tysiąclecia 46, Варшава</span><div class="soc"><a href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_I}</a><a href="{TG}" target="_blank" rel="noopener" aria-label="Telegram">{TG_I}</a><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{IG_I}</a></div></div>
   </div>
   <div class="form reveal" id="fapp" aria-live="polite"><noscript>Напишите мне в <a href="{TG}">Telegram</a> или <a href="{WA}">WhatsApp</a>.</noscript></div>
 </div></section>
@@ -660,7 +660,7 @@ reg = f'''
   <h1>Регламент обучения</h1>
   <p class="upd">Действует с 03.11.2026</p>
   <h2>1. Организатор</h2>
-  <p>Обучение проводит Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место обучения: Krucza 16/22, Warszawa. Связь: WhatsApp <a href="{WA}">+48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
+  <p>Обучение проводит Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место обучения: al. Prymasa Tysiąclecia 46, Warszawa. Связь: WhatsApp <a href="{WA}">+48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
   <h2>2. Курсы и цены</h2>
   <ul>
     <li><b>BASIC</b>: 3 дня, 3 живые модели. Индивидуально 3 000 zł, в мини-группе до 2 человек 2 000 zł с человека.</li>
@@ -691,7 +691,7 @@ pol = f'''
   <h1>Политика конфиденциальности</h1>
   <p class="upd">Коротко и понятно: какие данные я получаю через сайт и как их использую. В соответствии с RODO (GDPR).</p>
   <h2>1. Кто отвечает за данные</h2>
-  <p>Администратор персональных данных: Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место оказания услуг: Krucza 16/22, Warszawa, Polska. Связь: <a href="{WA}">WhatsApp +48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
+  <p>Администратор персональных данных: Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место оказания услуг: al. Prymasa Tysiąclecia 46, Warszawa, Polska. Связь: <a href="{WA}">WhatsApp +48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
   <h2>2. Какие данные и зачем</h2>
   <p>Через форму записи и помощник на сайте вы сами составляете сообщение (имя, телефон или ник, выбранная услуга, комментарий) и отправляете его мне в WhatsApp, Telegram или Instagram. Сайт не сохраняет эти данные на сервере. Я использую их только чтобы ответить вам, записать на процедуру или обучение и выставить счёт (основание: art. 6 ust. 1 lit. b i f RODO).</p>
   <h2>3. Сколько храню</h2>
