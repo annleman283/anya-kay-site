@@ -193,8 +193,8 @@
   function card(d, showPrice, more) {
     var go = more && CPAGE[d.c] ? '<a class="btn glass go" href="' + url(CPAGE[d.c]) + '">Подробнее о курсе</a>'
       : '<a class="btn glass go" href="' + url('zapis/?w=' + d.c + '&d=' + iso(d.a)) + '">Записаться на эту дату</a>';
-    var price = showPrice ? '<div class="pr"><span>Индивидуально — <b>' + zl(d.i) + '</b></span>' + (d.g ? '<span>В группе до 2 человек — <b>' + zl(d.g) + '</b> с\u00a0человека</span>' : '') + '</div>' : '';
-    var fmt = d.g ? 'Индивидуально или в группе до 2 человек' : 'Индивидуально';
+    var price = showPrice ? '<div class="pr"><span>Мини-группа до 2 человек — <b>' + zl(d.i) + '</b> с\u00a0человека</span>' + (d.g ? '<span>В группе до 2 человек — <b>' + zl(d.g) + '</b> с\u00a0человека</span>' : '') + '</div>' : '';
+    var fmt = 'Мини-группа до 2 человек';
     return '<article class="dt gd reveal in-view"><div class="when"><b>' + d.a.getDate() + (+d.a !== +d.b ? '–' + d.b.getDate() : '') + '</b><span>' + MSH[d.b.getMonth()] + ' ' + d.b.getFullYear() + '</span></div>' +
       '<h3>' + esc(CNAME[d.c] || d.c) + (d.n ? ' <span class="tag">' + esc(d.n) + '</span>' : '') + '</h3><div class="meta">' + range(d.a, d.b) + '</div>' + price +
       go + '</article>';
@@ -251,7 +251,7 @@
   var KIND = { lashes: 'Запись на наращивание', obuchenie: 'Обучение', materialy: 'Онлайн-продукты', vopros: 'Вопрос' };
   var OPTS = {
     lashes: [['1D–4D', 'Классика и объёмы до 4D', '220 zł', 'lashes'], ['5D–8D', 'Самый пышный объём', '250 zł', 'lashes'], ['Коррекция', 'Не позже 2–3 недель после наращивания у меня', '−20 zł', 'lashes'], ['Подберём вместе', 'Посоветую эффект по форме глаз', '', 'lashes']],
-    obuchenie: [['BASIC', 'С нуля · 3 дня · индивидуально или вдвоём', 'от 2 000 zł', 'basic'], ['VIP «мастер под ключ»', 'С нуля · 6 дней · индивидуально или вдвоём', 'от 3 000 zł', 'vip'], ['Повышение квалификации', 'Для мастеров · программа после разбора работ', '1 000 zł / день', 'advanced'], ['Онлайн-консультация', '2 часа · разбор работ и вопросов', '500 zł', 'consultation']],
+    obuchenie: [['BASIC', 'С нуля · 3 дня · мини-группа до 2 человек', '3 000 zł', 'basic'], ['VIP «мастер под ключ»', 'С нуля · 6 дней · мини-группа до 2 человек', '4 500 zł', 'vip'], ['Повышение квалификации', 'Для мастеров · программа после разбора работ', '1 000 zł / день', 'advanced'], ['Онлайн-консультация', '2 часа · разбор работ и вопросов', '500 zł', 'consultation']],
     materialy: [['Базовое пособие', '51 страница · редактируется в Canva', '200 zł', 'manual'], ['Теория BASIC в приложении', '16 уроков, тесты, прогресс, гайды', '500 zł', 'theory']]
   };
   var W2K = { lashes: 'lashes', basic: 'obuchenie', vip: 'obuchenie', advanced: 'obuchenie', consultation: 'obuchenie', manual: 'materialy', theory: 'materialy' };
@@ -303,13 +303,13 @@
     } else if (st.step === 2) {
       var list = upcoming(st.w);
       h = prog(2, 4) + chipsSum() + '<div class="q">Какая дата?</div><div class="h">Ближайшие даты курса.</div>';
-      list.forEach(function (d, i) { h += opt(i + 1, range(d.a, d.b), (d.g ? 'индивидуально или вдвоём' : 'индивидуально') + (d.n ? ' · ' + esc(d.n) : ''), zl(d.i), i); });
+      list.forEach(function (d, i) { h += opt(i + 1, range(d.a, d.b), 'мини-группа до 2 человек' + (d.n ? ' · ' + esc(d.n) : ''), zl(d.i), i); });
       h += opt(list.length + 1, 'Другая дата', 'Подберём вместе', '', 'other') + '<button type="button" class="back" data-back>← Назад</button>';
       app.innerHTML = h;
       $$('.opt', app).forEach(function (b) {
         b.addEventListener('click', function () {
           if (b.dataset.v === 'other') { st.date = null; st.d.data = 'другая дата'; st.d.format = ''; }
-          else { st.date = list[+b.dataset.v]; st.d.data = range(st.date.a, st.date.b); st.d.format = st.date.g ? '' : 'индивидуально, ' + zl(st.date.i); }
+          else { st.date = list[+b.dataset.v]; st.d.data = range(st.date.a, st.date.b); st.d.format = st.date.g ? '' : 'мини-группа, ' + zl(st.date.i) + ' с человека'; }
           next();
         });
       });
@@ -392,7 +392,7 @@
       if (o && k !== 'lashes') { st.d.wybor = o[0]; next(); }
       if (dd && st.step === 2) {
         var m = upcoming(w).filter(function (x) { return iso(x.a) === dd; })[0];
-        if (m) { st.hist.push(2); st.date = m; st.d.data = range(m.a, m.b); st.d.format = m.g ? '' : 'индивидуально, ' + zl(m.i); next(); }
+        if (m) { st.hist.push(2); st.date = m; st.d.data = range(m.a, m.b); st.d.format = m.g ? '' : 'мини-группа, ' + zl(m.i) + ' с человека'; next(); }
       }
       if (k === 'lashes') render();
     } else if (kk && KIND[kk]) { st = { kind: kk, step: kk === 'vopros' ? 9 : 1, d: {}, hist: [0] }; render(); }
