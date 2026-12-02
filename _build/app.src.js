@@ -186,14 +186,14 @@
   function zl(n) { n = String(n || '').replace(/[^\d]/g, ''); return n ? n.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0zł' : ''; }
   function upcoming(course) {
     var t = new Date(); t.setHours(0, 0, 0, 0);
-    return DATES.map(function (d) { return { c: d.c, a: pd(d.a), b: pd(d.b) || pd(d.a), i: d.i, g: d.g, n: d.n || '' }; })
+    return DATES.map(function (d) { return { c: d.c, a: pd(d.a), b: pd(d.b) || pd(d.a), i: d.i, o: d.o || '', g: d.g, n: d.n || '' }; })
       .filter(function (d) { return d.a && d.b >= t && (!course || d.c === course); })
       .sort(function (x, y) { return x.a - y.a; });
   }
   function card(d, showPrice, more) {
     var go = more && CPAGE[d.c] ? '<a class="btn glass go" href="' + url(CPAGE[d.c]) + '">Подробнее о курсе</a>'
       : '<a class="btn glass go" href="' + url('zapis/?w=' + d.c + '&d=' + iso(d.a)) + '">Записаться на эту дату</a>';
-    var price = showPrice ? '<div class="pr"><span>Мини-группа до 2 человек — <b>' + zl(d.i) + '</b> с\u00a0человека</span>' + (d.g ? '<span>В группе до 2 человек — <b>' + zl(d.g) + '</b> с\u00a0человека</span>' : '') + '</div>' : '';
+    var price = showPrice ? '<div class="pr"><span>Мини-группа до 2 человек — ' + (d.o ? '<s>' + zl(d.o) + '</s> ' : '') + '<b>' + zl(d.i) + '</b> с\u00a0человека</span>' + (d.g ? '<span>В группе до 2 человек — <b>' + zl(d.g) + '</b> с\u00a0человека</span>' : '') + '</div>' : '';
     var fmt = 'Мини-группа до 2 человек';
     return '<article class="dt gd reveal in-view"><div class="when"><b>' + d.a.getDate() + (+d.a !== +d.b ? '–' + d.b.getDate() : '') + '</b><span>' + MSH[d.b.getMonth()] + ' ' + d.b.getFullYear() + '</span></div>' +
       '<h3>' + esc(CNAME[d.c] || d.c) + (d.n ? ' <span class="tag">' + esc(d.n) + '</span>' : '') + '</h3><div class="meta">' + range(d.a, d.b) + '</div>' + price +
@@ -405,7 +405,7 @@
   var FAQ = __FAQ__;
   function datesAnswer() {
     var l = upcoming('');
-    return l.length ? 'Ближайшие курсы:\n' + l.slice(0, 4).map(function (d) { return '• ' + (CNAME[d.c] || d.c) + ': ' + range(d.a, d.b) + ', ' + zl(d.i) + (d.g ? ' (вдвоём ' + zl(d.g) + ' с человека)' : '') + (d.n ? ', ' + d.n : ''); }).join('\n') : 'Новые даты скоро появятся. Напишите мне, и я сообщу первой.';
+    return l.length ? 'Ближайшие курсы:\n' + l.slice(0, 4).map(function (d) { return '• ' + (CNAME[d.c] || d.c) + ': ' + range(d.a, d.b) + ', ' + zl(d.i) + (d.o ? ' вместо ' + zl(d.o) : '') + (d.g ? ' (вдвоём ' + zl(d.g) + ' с человека)' : '') + (d.n ? ', ' + d.n : ''); }).join('\n') : 'Новые даты скоро появятся. Напишите мне, и я сообщу первой.';
   }
   var path = location.pathname;
   var HOME = /naraschivanie/.test(path) ? 'lashes' : /(obuchenie|basic|povyshenie|konsultac|reglament)/.test(path) ? 'obuchenie' : /materialy/.test(path) ? 'materialy' : /zapis/.test(path) ? 'kontakt' : '';
