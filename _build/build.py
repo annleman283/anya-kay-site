@@ -141,10 +141,10 @@ def course_ld(name, desc, price, path, mode='onsite'):
 
 
 ADDRESS = {"@type": "PostalAddress", "streetAddress": "al. Prymasa Tysiąclecia 46", "addressLocality": "Warszawa", "addressCountry": "PL"}
-BUSINESS = {"@type": "BeautySalon", "@id": SITE + "/#business", "name": "Anya Kay", "url": SITE + "/", "image": SITE + "/img/hero.jpg",
+BUSINESS = {"@type": "BeautySalon", "@id": SITE + "/#business", "name": "Anya Key", "url": SITE + "/", "image": SITE + "/img/hero.jpg",
             "logo": SITE + "/img/avatar.jpg", "telephone": "+48788214369", "address": ADDRESS, "priceRange": "200–4500 zł",
             "description": "Наращивание ресниц и обучение lash-мастеров в Варшаве.", "sameAs": [IG, TG], "areaServed": "Warszawa",
-            "founder": {"@type": "Person", "name": "Anya Kay", "jobTitle": "Lash-мастер и преподаватель"}}
+            "founder": {"@type": "Person", "name": "Anya Key", "jobTitle": "Lash-мастер и преподаватель"}}
 
 
 # ---------- блоки ----------
@@ -230,7 +230,7 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
 {canon}
 <meta name="theme-color" content="#2A0812">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Anya Kay">
+<meta property="og:site_name" content="Anya Key">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -250,7 +250,7 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
 </head>
 <body>
 <header class="hdr g{' clear" data-clear' if home else '"'}>
-  <div class="hl">{back}<a href="/" class="mono" aria-label="Anya Kay, на главную">AK</a></div>
+  <div class="hl">{back}<a href="/" class="mono" aria-label="Anya Key, на главную">AK</a></div>
   <nav class="nav" aria-label="Меню">{navh}</nav>
   <a href="/zapis/" class="btn wine">Записаться</a>
   <button class="menu-b" data-menu aria-label="Открыть меню">МЕНЮ <i></i></button>
@@ -264,7 +264,7 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
 '''
     foot = f'''</main>
 <footer class="ftr"><div class="wrap">
-  <div class="top"><div class="brand">ANYA KAY<small>lash-мастер и тренер · Варшава</small></div></div>
+  <div class="top"><div class="brand">ANYA KEY<small>lash-мастер и тренер · Варшава</small></div></div>
   <div class="cols">
     <div><h4>Наращивание</h4><a href="/naraschivanie/">Наращивание ресниц</a><a href="/naraschivanie/#prajs">Прайс</a><a href="/zapis/?w=lashes">Запись</a></div>
     <div><h4>Обучение</h4><a href="/basic-lash-course/">Курс BASIC</a><a href="/vip-lash-course/">Курс VIP «мастер под ключ»</a><a href="/povyshenie-kvalifikacii/">Повышение квалификации</a><a href="/konsultaciya/">Онлайн-консультация</a><a href="/materialy/">Пособие и онлайн-теория</a></div>
@@ -272,12 +272,12 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
     <div><h4>Связаться</h4><a href="{WA}" target="_blank" rel="noopener">+48 788 214 369</a>
       <div class="soc"><a href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_I}</a><a href="{TG}" target="_blank" rel="noopener" aria-label="Telegram">{TG_I}</a><a href="{IG}" target="_blank" rel="noopener" aria-label="Instagram">{IG_I}</a></div></div>
   </div>
-  <div class="fb"><span>© 2026 Anya Kay</span><span class="lg"><a href="/reglament-obucheniya/">Регламент обучения</a><a href="/politika-konfidencialnosti/">Политика конфиденциальности</a></span></div>
+  <div class="fb"><span>© 2026 Anya Key</span><span class="lg"><a href="/reglament-obucheniya/">Регламент обучения</a><a href="/politika-konfidencialnosti/">Политика конфиденциальности</a></span></div>
 </div></footer>
 <div class="mbar g" id="mbar"><a href="/zapis/" class="btn wine">Записаться</a><button class="ic" data-faq aria-label="Есть вопрос?">?</button><a class="ic wa2" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_I}</a></div>
 <button class="fab g" id="fab" data-faq aria-haspopup="dialog"><i>?</i>Есть вопрос?</button>
 <div class="chat g" id="chat" role="dialog" aria-label="Вопросы и ответы">
-  <div class="ch-h"><div class="mono">AK</div><div><b>Anya Kay</b><span>Частые вопросы и быстрая связь</span></div><button id="chat-x" aria-label="Закрыть">×</button></div>
+  <div class="ch-h"><div class="mono">AK</div><div><b>Anya Key</b><span>Частые вопросы и быстрая связь</span></div><button id="chat-x" aria-label="Закрыть">×</button></div>
   <div class="ch-b" id="chat-b"></div>
   <form class="inp" id="chat-f"><input id="chat-i" placeholder="Или напишите свой вопрос…" autocomplete="off" aria-label="Ваш вопрос"><button aria-label="Отправить">↑</button></form>
 </div>
@@ -300,8 +300,8 @@ def page(path, title, desc, body, ld=None, nav_on='', home=False, noindex=False)
 # ================= ГЛАВНАЯ =================
 home = f'''
 <section class="cover">
-  <div class="ph" role="img" aria-label="Anya Kay, lash-мастер и тренер"></div>
-  <div class="mast" aria-hidden="true"><span>ANYA</span><span>KAY</span><small>lash-мастер и тренер · Варшава</small></div>
+  <div class="ph" role="img" aria-label="Anya Key, lash-мастер и тренер"></div>
+  <div class="mast" aria-hidden="true"><span>ANYA</span><span>KEY</span><small>lash-мастер и тренер · Варшава</small></div>
   <div class="tl"><h1>Ресницы, к которым возвращаются. <em>Обучение, после которого становятся топ-мастерами.</em></h1></div>
   <div class="cta cta2"><a href="/zapis/?w=lashes" class="btn wine">Записаться на ресницы</a><a href="/obuchenie/" class="btn line">Выбрать курс</a></div>
 </section>
@@ -316,7 +316,7 @@ home = f'''
 </div></section>
 
 <section class="about-ed" id="obo-mne">
-  <div class="media" role="img" aria-label="Anya Kay"></div>
+  <div class="media" role="img" aria-label="Anya Key"></div>
   <div class="copy reveal">
     <div class="eyebrow">Обо мне</div>
     <h2 class="h2">Призёр чемпионата и&nbsp;<em>сертифицированный тренер.</em></h2>
@@ -346,8 +346,8 @@ home = f'''
 </div></section>
 {band('anya-kay-vzglyad.jpg', '50% 15%', 'Запись', 'Максимум <em>для каждой.</em>', 'Не знаете, с чего начать? Напишите, подскажу лично.', '', '')}
 '''
-page('/', 'Anya Kay — Обучение и наращивание ресниц, Варшава',
-     'Anya Kay: наращивание ресниц в Варшаве от 200 zł (al. Prymasa Tysiąclecia 46) и обучение наращиванию с нуля и для мастеров. Курсы BASIC и VIP, повышение квалификации, пособие и онлайн-теория.',
+page('/', 'Anya Key — Обучение и наращивание ресниц, Варшава',
+     'Anya Key: наращивание ресниц в Варшаве от 200 zł (al. Prymasa Tysiąclecia 46) и обучение наращиванию с нуля и для мастеров. Курсы BASIC и VIP, повышение квалификации, пособие и онлайн-теория.',
      home, [faq_ld(FAQ_HOME)], home=True)
 
 # ================= НАРАЩИВАНИЕ =================
@@ -379,7 +379,7 @@ lash = f'''
 </div></section>
 {band('lash-2.jpg', '50% 40%', 'Запись', 'Запись <em>на наращивание</em>', 'Выберите объём и удобное время. Подтвержу запись в WhatsApp или Telegram.', '/zapis/?w=lashes', 'Выбрать время')}
 '''
-page('/naraschivanie/', 'Наращивание ресниц в Варшаве · от 200 zł · Anya Kay',
+page('/naraschivanie/', 'Наращивание ресниц в Варшаве · от 200 zł · Anya Key',
      'Наращивание ресниц 1D–5D в Варшаве (al. Prymasa Tysiąclecia 46): от 200 zł, 90 минут, носка 3–5 недель. Эффект подбирается индивидуально. Портфолио, отзывы, онлайн-запись.',
      lash, [faq_ld(FAQ_LASH), {"@type": "Service", "name": "Наращивание ресниц", "provider": {"@id": SITE + "/#business"}, "areaServed": "Warszawa",
             "offers": [{"@type": "Offer", "name": "Наращивание 1D–4D", "price": "200", "priceCurrency": "PLN"}, {"@type": "Offer", "name": "Наращивание 5D", "price": "230", "priceCurrency": "PLN"}]}],
@@ -407,7 +407,7 @@ C_KONS = course('Нужен разбор', 'Онлайн-<br>консульта�
                 [('Онлайн', f'500{ZL}')], 'Работы, ошибки, носка, клей, программа своего курса или старт преподавания.', '/zapis/?w=consultation', '/konsultaciya/')
 
 edu = f'''
-{pcover('anya-kay-zhaket.jpg', '50% 15%', 'Обучение Anya Kay', 'Обучение <em>наращиванию ресниц</em>', 'Начать с нуля, усилить технику, разобрать ошибки или учиться самостоятельно. Обучаю тому, что использую в работе сама.', [('Ближайшие даты ↓', '#daty', 'glass')])}
+{pcover('anya-kay-zhaket.jpg', '50% 15%', 'Обучение Anya Key', 'Обучение <em>наращиванию ресниц</em>', 'Начать с нуля, усилить технику, разобрать ошибки или учиться самостоятельно. Обучаю тому, что использую в работе сама.', [('Ближайшие даты ↓', '#daty', 'glass')])}
 <section class="sec soft" id="daty" style="padding-top:40px"><div class="wrap">
   <div class="reveal"><div class="eyebrow l">Расписание</div><h2 class="h2">Ближайшие <em>курсы</em></h2><p class="lead">{GROUP}</p></div>
   {dates('', price=True, more=True)}
@@ -437,13 +437,13 @@ edu = f'''
 </div></section>
 {band('uchenica-basic-2.jpg', '50% 50%', 'Запись', 'Выберите формат <em>и запишитесь</em>', 'Расскажите о своём опыте и удобных датах, предложу подходящий вариант.', '/zapis/?k=obuchenie', 'Записаться на обучение')}
 '''
-page('/obuchenie/', 'Обучение наращиванию ресниц в Варшаве · курсы с нуля и для мастеров · Anya Kay',
-     'Обучение наращиванию ресниц в Варшаве у Anya Kay: курс с нуля BASIC (от 2000 zł) и VIP «мастер под ключ» (от 3000 zł), повышение квалификации, онлайн-консультация, теория в приложении. 100+ учениц.',
+page('/obuchenie/', 'Обучение наращиванию ресниц в Варшаве · курсы с нуля и для мастеров · Anya Key',
+     'Обучение наращиванию ресниц в Варшаве у Anya Key: курс с нуля BASIC (от 2000 zł) и VIP «мастер под ключ» (от 3000 zł), повышение квалификации, онлайн-консультация, теория в приложении. 100+ учениц.',
      edu, [faq_ld(FAQ_EDU)], nav_on='/obuchenie/')
 
 # ================= BASIC / VIP: отдельные страницы с прогревом =================
 APP_PTS = ['Видеоуроки и тест после каждого урока', 'Прогресс по урокам и результаты тестов', 'Все мои гайды и пособие', 'Платный Telegram-канал по обработке фото и видео']
-APP_SHOTS = [('prilozhenie-0.png', 'Приложение Anya Kay Lash Academy'), ('prilozhenie-1.png', 'Приложение: список уроков'), ('prilozhenie-2.png', 'Приложение: урок и материалы'), ('prilozhenie-3.png', 'Приложение: прогресс ученицы')]
+APP_SHOTS = [('prilozhenie-0.png', 'Приложение Anya Key Lash Academy'), ('prilozhenie-1.png', 'Приложение: список уроков'), ('prilozhenie-2.png', 'Приложение: урок и материалы'), ('prilozhenie-3.png', 'Приложение: прогресс ученицы')]
 
 
 def phones():
@@ -470,7 +470,7 @@ COURSES = {
         incl=['Углублённая теория в приложении', 'Практика на 3D-манекене и 3 живых моделях', 'Эффекты: лисичка, кукла, белка', 'Базовое пособие и все мои гайды', 'Поддержка после обучения', 'Именной сертификат с печатью'],
         price=('3 000', '2 000'), other=('Нужно больше практики?', '/vip-lash-course/', 'Курс VIP «мастер под ключ»'),
         ld='Курс наращивания ресниц с нуля: теория в приложении, 3 дня практики, 3 живые модели, сертификат.',
-        title='Курс наращивания ресниц с нуля в Варшаве · BASIC · Anya Kay',
+        title='Курс наращивания ресниц с нуля в Варшаве · BASIC · Anya Key',
         desc='Курс наращивания ресниц с нуля BASIC в Варшаве: 3 дня, 3 живые модели, теория в приложении, сертификат. 3000 zł индивидуально, 2000 zł в мини-группе.'),
     'vip': dict(
         path='/vip-lash-course/', name='VIP «мастер под ключ»', short='Курс VIP', days=6, models=6, hours='36 часов практики',
@@ -486,7 +486,7 @@ COURSES = {
         incl=['Всё из BASIC и в два раза больше практики', '6 живых моделей вместо 3', 'Отработка L- и M-изгибов', 'Эффекты: лисичка, кукла, белка, стрелки', 'Мокрый эффект или Ким на выбор', 'Стартовый набор материалов', 'Кубок VIP-мастера и сертификат'],
         price=('4 500', '3 000'), other=('Хотите начать с базы?', '/basic-lash-course/', 'Курс BASIC'),
         ld='Авторский курс наращивания ресниц с нуля: 6 дней, 36 часов практики, 6 моделей, L/M-изгибы, эффекты лисичка, кукла, белка, стрелки, мокрый или Ким, стартовый набор.',
-        title='Курс VIP «мастер под ключ» · наращивание ресниц с нуля в Варшаве · Anya Kay',
+        title='Курс VIP «мастер под ключ» · наращивание ресниц с нуля в Варшаве · Anya Key',
         desc='Авторский курс наращивания ресниц VIP «мастер под ключ» в Варшаве: 6 дней, 36 часов практики, 6 живых моделей, L/M-изгибы, стартовый набор. 4500 zł индивидуально, 3000 zł в мини-группе.'),
 }
 
@@ -584,7 +584,7 @@ adv = f'''
 </div></section>
 {band('povyshenie-2.jpg', '50% 40%', 'Запись', 'Разберём <em>ваши работы</em>', 'Напишите, что хотите улучшить, и пришлите пару работ. Предложу программу.', '/zapis/?w=advanced', 'Записаться')}
 '''
-page('/povyshenie-kvalifikacii/', 'Повышение квалификации lash-мастера в Варшаве · Anya Kay',
+page('/povyshenie-kvalifikacii/', 'Повышение квалификации lash-мастера в Варшаве · Anya Key',
      'Повышение квалификации для lash-мастеров в Варшаве: разбор ваших работ и индивидуальная программа. Техника, скорость, объёмы до 5D, моделирование, эффекты. 1000 zł / день.',
      adv, [faq_ld(FAQ_ADV), course_ld('Повышение квалификации lash-мастера', 'Индивидуальная программа после разбора работ: техника, скорость, объёмы до 5D, моделирование, эффекты.', '1000', '/povyshenie-kvalifikacii/')],
      nav_on='/obuchenie/')
@@ -601,7 +601,7 @@ kons = f'''
 </div></section>
 {band('anya-kay-zhaket.jpg', '50% 15%', 'Запись', 'Готовы <em>разобрать работы?</em>', 'Оставьте заявку, договоримся о времени созвона.', '/zapis/?w=consultation', 'Записаться')}
 '''
-page('/konsultaciya/', 'Онлайн-консультация для lash-мастеров · разбор работ · Anya Kay',
+page('/konsultaciya/', 'Онлайн-консультация для lash-мастеров · разбор работ · Anya Key',
      'Онлайн-консультация для мастеров по наращиванию ресниц: 2 часа, 500 zł. Разбор работ, ошибок, носки, скорости, клея, программы курса и старта преподавания.',
      kons, [{"@type": "Service", "name": "Онлайн-консультация для lash-мастеров", "provider": {"@id": SITE + "/#business"}, "offers": {"@type": "Offer", "price": "500", "priceCurrency": "PLN"}}],
      nav_on='/obuchenie/')
@@ -630,9 +630,9 @@ mat = f'''
 </div></section>
 {band('uchenica-basic-1.jpg', '50% 50%', 'Практика', 'Хотите <em>больше практики?</em>', 'Теорию можно продолжить на курсе BASIC или VIP с живыми моделями.', '/basic-lash-course/', 'Курс с нуля')}
 '''
-page('/materialy/', 'Пособие и онлайн-теория по наращиванию ресниц · Anya Kay',
-     'Онлайн-продукты для lash-мастеров от Anya Kay: базовое пособие на 51 страницу (редактируется в Canva, 200 zł) и теория BASIC в приложении: 16 уроков с тестами и прогрессом (500 zł).',
-     mat, [faq_ld(FAQ_MAT), {"@type": "Product", "name": "Базовое пособие по наращиванию ресниц", "description": "51 страница углублённой теории, редактируется в Canva.", "brand": {"@type": "Brand", "name": "Anya Kay"},
+page('/materialy/', 'Пособие и онлайн-теория по наращиванию ресниц · Anya Key',
+     'Онлайн-продукты для lash-мастеров от Anya Key: базовое пособие на 51 страницу (редактируется в Canva, 200 zł) и теория BASIC в приложении: 16 уроков с тестами и прогрессом (500 zł).',
+     mat, [faq_ld(FAQ_MAT), {"@type": "Product", "name": "Базовое пособие по наращиванию ресниц", "description": "51 страница углублённой теории, редактируется в Canva.", "brand": {"@type": "Brand", "name": "Anya Key"},
            "offers": {"@type": "Offer", "price": "200", "priceCurrency": "PLN", "availability": "https://schema.org/InStock", "url": SITE + "/materialy/"}},
            course_ld('Теория BASIC в приложении', '16 видеоуроков с тестами и финальной проверкой, прогресс, пособие и гайды.', '500', '/materialy/#teoriya', 'online')],
      nav_on='/materialy/')
@@ -650,17 +650,17 @@ zap = f'''
   <div class="form reveal" id="fapp" aria-live="polite"><noscript>Напишите мне в <a href="{TG}">Telegram</a> или <a href="{WA}">WhatsApp</a>.</noscript></div>
 </div></section>
 '''
-page('/zapis/', 'Запись на наращивание ресниц и обучение · Anya Kay, Варшава',
-     'Онлайн-запись к Anya Kay: наращивание ресниц в Варшаве, курсы BASIC и VIP, повышение квалификации, консультация, пособие. Заявка уходит в WhatsApp, Telegram или Instagram.',
+page('/zapis/', 'Запись на наращивание ресниц и обучение · Anya Key, Варшава',
+     'Онлайн-запись к Anya Key: наращивание ресниц в Варшаве, курсы BASIC и VIP, повышение квалификации, консультация, пособие. Заявка уходит в WhatsApp, Telegram или Instagram.',
      zap, nav_on='/zapis/')
 
 # ================= РЕГЛАМЕНТ (черновик, ждём условия Ани) =================
 reg = f'''
-<section class="legal"><div class="eyebrow">Anya Kay</div>
+<section class="legal"><div class="eyebrow">Anya Key</div>
   <h1>Регламент обучения</h1>
   <p class="upd">Действует с 03.11.2026</p>
   <h2>1. Организатор</h2>
-  <p>Обучение проводит Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место обучения: al. Prymasa Tysiąclecia 46, Warszawa. Связь: WhatsApp <a href="{WA}">+48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
+  <p>Обучение проводит Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Key), NIP 9671462488, REGON 524282369. Место обучения: al. Prymasa Tysiąclecia 46, Warszawa. Связь: WhatsApp <a href="{WA}">+48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
   <h2>2. Курсы и цены</h2>
   <ul>
     <li><b>BASIC</b>: 3 дня, 3 живые модели. Индивидуально 3 000 zł, в мини-группе до 2 человек 2 000 zł с человека.</li>
@@ -682,16 +682,16 @@ reg = f'''
   <p>После обучения вы получаете именной сертификат с печатью и поддержку: можно присылать работы и задавать вопросы. Ученицы VIP «мастер под ключ» дополнительно получают кубок VIP-мастера.</p>
 </section>
 '''
-page('/reglament-obucheniya/', 'Регламент обучения · Anya Kay',
-     'Регламент обучения наращиванию ресниц у Anya Kay: курсы и цены, индивидуальный и групповой формат, запись и предоплата.', reg)
+page('/reglament-obucheniya/', 'Регламент обучения · Anya Key',
+     'Регламент обучения наращиванию ресниц у Anya Key: курсы и цены, индивидуальный и групповой формат, запись и предоплата.', reg)
 
 # ================= ПОЛИТИКА =================
 pol = f'''
-<section class="legal"><div class="eyebrow">Anya Kay</div>
+<section class="legal"><div class="eyebrow">Anya Key</div>
   <h1>Политика конфиденциальности</h1>
   <p class="upd">Коротко и понятно: какие данные я получаю через сайт и как их использую. В соответствии с RODO (GDPR).</p>
   <h2>1. Кто отвечает за данные</h2>
-  <p>Администратор персональных данных: Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Kay), NIP 9671462488, REGON 524282369. Место оказания услуг: al. Prymasa Tysiąclecia 46, Warszawa, Polska. Связь: <a href="{WA}">WhatsApp +48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
+  <p>Администратор персональных данных: Hanna Karbiwska (jednoosobowa działalność gospodarcza, marka Anya Key), NIP 9671462488, REGON 524282369. Место оказания услуг: al. Prymasa Tysiąclecia 46, Warszawa, Polska. Связь: <a href="{WA}">WhatsApp +48 788 214 369</a>, <a href="{TG}">Telegram</a>.</p>
   <h2>2. Какие данные и зачем</h2>
   <p>Через форму записи и помощник на сайте вы сами составляете сообщение (имя, телефон или ник, выбранная услуга, комментарий) и отправляете его мне в WhatsApp, Telegram или Instagram. Сайт не сохраняет эти данные на сервере. Я использую их только чтобы ответить вам, записать на процедуру или обучение и выставить счёт (основание: art. 6 ust. 1 lit. b i f RODO).</p>
   <h2>3. Сколько храню</h2>
@@ -704,13 +704,13 @@ pol = f'''
   <p>Сайт не использует рекламные и аналитические cookies.</p>
 </section>
 '''
-page('/politika-konfidencialnosti/', 'Политика конфиденциальности · Anya Kay',
+page('/politika-konfidencialnosti/', 'Политика конфиденциальности · Anya Key',
      'Политика конфиденциальности сайта anyakay.pl: какие данные обрабатываются при записи и как, в соответствии с RODO (GDPR).', pol)
 
 # ================= 404 =================
 nf = pcover('lash-3.jpg', '50% 50%', 'Ошибка 404', 'Такой страницы <em>нет</em>', 'Возможно, ссылка устарела. Вот куда можно перейти:',
             [('На главную ↗', '/', 'glass'), ('Наращивание', '/naraschivanie/', 'line'), ('Обучение', '/obuchenie/', 'line')])
-page('/404.html', 'Страница не найдена · Anya Kay', 'Страница не найдена.', nf, noindex=True)
+page('/404.html', 'Страница не найдена · Anya Key', 'Страница не найдена.', nf, noindex=True)
 
 # ================= статика =================
 css = open(os.path.join(B, 'style.base.css'), encoding='utf-8').read() + open(os.path.join(B, 'anya.css'), encoding='utf-8').read()

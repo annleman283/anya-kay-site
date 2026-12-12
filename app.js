@@ -1,4 +1,4 @@
-/* Anya Kay · сайт */
+/* Anya Key · сайт */
 (function () {
   'use strict';
 
@@ -77,12 +77,12 @@
   /* ---------- портфолио и ленты ---------- */
   // [файл, подпись, лента]; v: = видео
   var PH = [
-    ['naraschivanie-oblozhka.jpg', 'Натуральный эффект, работа Anya Kay', 'lash'],
-    ['lash-1.jpg', 'Наращивание ресниц, работа Anya Kay', 'lash'],
+    ['naraschivanie-oblozhka.jpg', 'Натуральный эффект, работа Anya Key', 'lash'],
+    ['lash-1.jpg', 'Наращивание ресниц, работа Anya Key', 'lash'],
     ['v:lash-1', 'Наращивание ресниц, видео', 'lash'],
     ['lash-2.jpg', 'Эффект наращивания ресниц', 'lash'],
     ['v:lash-2', 'Наращивание ресниц, видео', 'lash'],
-    ['lash-3.jpg', 'Пушистый объём, работа Anya Kay', 'lash'],
+    ['lash-3.jpg', 'Пушистый объём, работа Anya Key', 'lash'],
     ['v:lash-3', 'Наращивание ресниц, видео', 'lash'],
     ['uchenica-1.jpg', 'Работа ученицы', 'uch'],
     ['v:uchenica-1', 'Работа ученицы, видео', 'uch'],
@@ -98,23 +98,23 @@
     ['uchenica-basic-4.jpg', 'Работа ученицы после BASIC', 'uch'],
     ['v:povyshenie', 'Работа после повышения квалификации, видео', 'uch'],
     ['povyshenie-2.jpg', 'Работа после повышения квалификации', 'uch'],
-    ['sertifikat-1.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-2.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-3.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-4.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-5.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-6.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-7.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-8.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-9.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
-    ['sertifikat-10.jpg', 'Ученица Anya Kay с сертификатом', 'cert'],
+    ['sertifikat-1.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-2.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-3.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-4.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-5.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-6.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-7.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-8.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-9.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
+    ['sertifikat-10.jpg', 'Ученица Anya Key с сертификатом', 'cert'],
     ['posobie-1.jpg', 'Обложка пособия', 'posobie'],
     ['posobie-2.jpg', 'Содержание пособия', 'posobie'],
     ['posobie-3.jpg', 'Страница пособия: рабочее место', 'posobie'],
     ['posobie-4.jpg', 'Страница пособия: работа с клеем', 'posobie'],
     ['posobie-5.jpg', 'Страница пособия: наращивание на анагены', 'posobie'],
     ['posobie-6.jpg', 'Страница пособия: ожог слизистой', 'posobie'],
-    ['prilozhenie-0.png', 'Приложение Anya Kay Lash Academy', 'teoriya'],
+    ['prilozhenie-0.png', 'Приложение Anya Key Lash Academy', 'teoriya'],
     ['prilozhenie-1.png', 'Приложение: список уроков', 'teoriya'],
     ['prilozhenie-2.png', 'Приложение: урок и материалы', 'teoriya'],
     ['prilozhenie-3.png', 'Приложение: прогресс по урокам и тестам', 'teoriya']

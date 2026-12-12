@@ -1,4 +1,4 @@
-/* Anya Kay · style (система стекла и бордо) */
+/* Anya Key · style (система стекла и бордо) */
 :root{
   --milk:#F7F1EA;--ivory:#F3E9E1;--sand:#E6D9CB;--top:#DDD3CD;--line:#D9CBBE;
   --choc:#2E211C;--muted:#7E6E66;
@@ -518,7 +518,7 @@ h1,h2,h3{font-weight:400}
 @media(min-width:1000px){.vids.one{grid-template-columns:1fr;max-width:360px}.courses.one{grid-template-columns:1fr;max-width:640px}}
 .pcover .eyebrow{text-shadow:0 1px 12px rgba(42,8,18,.75),0 0 2px rgba(42,8,18,.5)}
 
-/* ================= Anya Kay: дополнения к системе ================= */
+/* ================= Anya Key: дополнения к системе ================= */
 /* Cormorant крупнее и плотнее, чем Bodoni: подгоняем кегли */
 h1,h2,h3{font-weight:500}
 .h2{font-size:44px;font-weight:500;line-height:1}
