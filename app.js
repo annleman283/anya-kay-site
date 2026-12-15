@@ -12,7 +12,7 @@
   // Ссылка на Google Таблицу с датами (Файл → Поделиться → Опубликовать в интернете → CSV).
   // Пусто = берутся даты ниже.
   var SHEET_CSV = "";
-  var DATES = [{"c": "basic", "a": "2027-01-29", "b": "2027-01-31", "i": "2500", "g": "", "n": ""}, {"c": "vip", "a": "2027-02-16", "b": "2027-02-21", "i": "2500", "o": "3500", "g": "", "n": "Скидка"}];
+  var DATES = [{"c": "basic", "a": "2027-01-29", "b": "2027-01-31", "i": "2500", "g": "", "n": ""}, {"c": "vip", "a": "2027-02-16", "b": "2027-02-21", "i": "3500", "g": "", "n": ""}];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
